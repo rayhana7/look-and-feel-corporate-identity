@@ -242,12 +242,153 @@ body {
 
 }
 
+.updates-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.updates-header h2{
+  font-size: 40px;
+}
+
 .category-filter{
+  position: relative;
+
+}
+
+.category-filter fieldset{
+  position: absolute;
+/*plaatst het menu los onder het filterknop*/
+  display: block;
+  top: 45px;
+  right: 0;
+/*lijnt het menu rechts uit met de filterknop*/
+  width: 200px;
+/*maakt het menu 200px breed*/
+  padding: 16px;
+  background-color: #F0EAFB;
+  border: 1PX SOLID #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  z-index: 10;
+/*het filter menu komt voor andere elementen te staan bv: voor de nieuwsberichten*/
+}
+
+.category-filter fieldset label{
+  display: block;
+/*zorgt ervoor dat elke categorie op een aparte regel komt te staan*/
+  margin-bottom: 15px;
+/*zorgt voor 10px ruimte onder elke categorie*/
+}
+
+.category-filter fieldset input{
+  margin-right: 6px;
+/*geeft 6px ruimte rechts van elk invoerveld (rondjes)*/
+}
+
+.category-filter legend{
+  display: none;
+/*zorgt ervoor dat de tekst in de legend niet zichtbaar is*/
+}
+
+
+.category-filter summary{
+  display: flex;
+/*zet de tekst het pijltje naast elkaar*/
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+/*geeft ruimte binnen de knop 8px boven/onder en 14px links/rechts*/
+  background-color: #F0EAFB;
+  border-radius: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-arrow{
+  width: 14px;
+  height: 14px;
 
 }
 
 .news-card-studenten{
 
+}
+
+/*filteren van nieuwsberichten zonder JavaScript*/
+
+/*verberg alle nieuwsberichten wanneer een categorie is geselcteerd*/
+#news-filter:has(#studenten:checked) .news-card-onderwijs,
+#news-filter:has(#studenten:checked) .news-card-onderzoek,
+#news-filter:has(#studenten:checked) .news-card-campus,
+#news-filter:has(#studenten:checked) .news-card-maatschappij,
+#news-filter:has(#studenten:checked) .news-card-technologie {
+/*wanneer je studenten selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#onderwijs:checked) .news-card-studenten,
+#news-filter:has(#onderwijs:checked) .news-card-onderzoek,
+#news-filter:has(#onderwijs:checked) .news-card-campus,
+#news-filter:has(#onderwijs:checked) .news-card-maatschappij,
+#news-filter:has(#onderwijs:checked) .news-card-technologie {
+/*wanneer je onderwijs selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#onderzoek:checked) .news-card-studenten,
+#news-filter:has(#onderzoek:checked) .news-card-onderwijs,
+#news-filter:has(#onderzoek:checked) .news-card-campus,
+#news-filter:has(#onderzoek:checked) .news-card-maatschappij,
+#news-filter:has(#onderzoek:checked) .news-card-technologie {
+/*wanneer je onderzoek selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/ 
+  display: none;
+}
+
+#news-filter:has(#campus:checked) .news-card-studenten,
+#news-filter:has(#campus:checked) .news-card-onderwijs,
+#news-filter:has(#campus:checked) .news-card-onderzoek,
+#news-filter:has(#campus:checked) .news-card-maatschappij,
+#news-filter:has(#campus:checked) .news-card-technologie {
+/*wanneer je campus selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#maatschappij:checked) .news-card-studenten,
+#news-filter:has(#maatschappij:checked) .news-card-onderwijs,
+#news-filter:has(#maatschappij:checked) .news-card-onderzoek,
+#news-filter:has(#maatschappij:checked) .news-card-campus,
+#news-filter:has(#maatschappij:checked) .news-card-technologie {
+/*wanneer je maatschappij selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+#news-filter:has(#technologie:checked) .news-card-studenten,
+#news-filter:has(#technologie:checked) .news-card-onderwijs,
+#news-filter:has(#technologie:checked) .news-card-onderzoek,
+#news-filter:has(#technologie:checked) .news-card-campus,
+#news-filter:has(#technologie:checked) .news-card-maatschappij {
+/*wanneer je technologie selecteert verdwijnen de nieuwsberichten uit de andere categoriën*/
+  display: none;
+}
+
+
+.filter-label-desktop{
+  display: none;
+/*verbergt 'filter op categorie'*/
+}
+
+.filter-label-mobile{
+  display: inline;
+/*zorgt dat 'filter' zichtbaar blijft*/
+}
+
+.filter-icon{
+  width: 16px;
+  height: 16px;
 }
 
 .news-image{
@@ -401,8 +542,17 @@ omdat je daar waarscijnlijl een andere styling zal gebruiken*/
     font-size: 22px;
   }
 
+.filter-label-desktop{
+  display: inline;
+/*toont 'filter op categorie' pp grotere schermen*/
 }
 
+.filter-label-mobile{
+  display: none;
+/*verbergt 'filter' op grotere schermen*/
+}
+
+}
 
 
 /*tablet*/
@@ -444,6 +594,14 @@ omdat je daar waarscijnlijl een andere styling zal gebruiken*/
     line-height: 1.2;
   /*geeft wat meer ruimte tussen de regels*/
 
+  }
+
+  .filter-label-desktop{
+    display: inline;
+  }
+
+  .filter-label-mobile{
+    display: none;
   }
 
 

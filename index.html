@@ -60,33 +60,59 @@
         </div>    
       </section>
 
-      <section class="latest-updates">
-        <h2>Laatste updates</h2>
+      <section class="latest-updates" id="news-filter">
+        
+        <div class="updates-header">
+          <h2>Laatste updates</h2>
 
-        <fieldset class="category-filter">
-          <legend>Filter op categorie</legend>
+          <details class="category-filter">
+            <summary>
+              <img class="filter-icon" src="assets/filter-icoon.svg" alt="trechter icoon filter optie">
+              <span class="filter-label-desktop">Filter op categorie</span>
+              <span class="filter-label-mobile">Filter</span>
+              <img class="filter-arrow" src="assets/filter_pijl.svg" alt="filterpijl">
+            </summary>
 
-          <input type="radio" id="all" name="category" checked>
-          <label for="all">Alle categorieën</label>
+            <fieldset>
+              <legend>Filter op categorie</legend>
 
-          <input type="radio" id="studenten" name="category">
-          <label for="studenten">Studenten</label>
+              <label for="all">
+                <input type="radio" id="all" name="category" checked>
+              Alle categorieën
+              </label>
 
-          <input type="radio" id="onderwijs" name="category">
-          <label for="onderwijs">Onderwijs</label>
+              <label for="studenten">
+                <input type="radio" id="studenten" name="category">
+                <label for="studenten">Studenten</label>
+              </label>
 
-          <input type="radio" id="onderzoek" name="category">
-          <label for="onderzoek">Onderzoek</label>
+              <label for="onderwijs">
+                <input type="radio" id="onderwijs" name="category">
+                <label for="onderwijs">Onderwijs</label>
+              </label>
 
-          <input type="radio" id="campus" name="category">
-          <label for="campus">Campus</label>
+              <label for="onderzoek">
+                <input type="radio" id="onderzoek" name="category">
+                <label for="onderzoek">Onderzoek</label>
+              </label>
 
-          <input type="radio" id="maatschappij" name="category">
-          <label for="maatschappij">Maatschappij</label>
+              <label for="campus">
+                <input type="radio" id="campus" name="category">
+                <label for="campus">Campus</label>
+              </label>
 
-          <input type="radio" id="technologie" name="category">
-          <label for="technologie">Technologie</label>
-        </fieldset>
+              <label for="maatschappij">
+                <input type="radio" id="maatschappij" name="category">
+                <label for="maatschappij">Maatschappij</label>
+              </label>
+
+              <label for="technologie">
+                <input type="radio" id="technologie" name="category">
+                <label for="technologie">Technologie</label>
+              </label>
+            </fieldset>
+          </details>
+        </div>
 
         
         <article class="news-card-studenten">
