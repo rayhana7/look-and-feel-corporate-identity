@@ -1,5 +1,5 @@
 body {
-  background-color: white;
+  background-color: white
 }
 
 .header {
@@ -166,7 +166,6 @@ body {
 }
 
 
-
 .intro img {
   width: 100%;
   height: 100vw;
@@ -178,8 +177,6 @@ body {
   display: block;
   /*voorkomt een klein wit randje onder de afbeelding*/
   border-radius: 16px;
-
-
 }
 
 .intro-text{
@@ -255,10 +252,10 @@ body {
 
 .category-filter{
   position: relative;
-
 }
 
 .category-filter fieldset{
+/*selecteert alleen de fieldset binnen het filtermenu*/
   position: absolute;
 /*plaatst het menu los onder het filterknop*/
   display: block;
@@ -278,6 +275,7 @@ body {
 }
 
 .category-filter fieldset label{
+/*selecteert alleen de labels binnen de fieldset van het filtermenu*/
   display: block;
 /*zorgt ervoor dat elke categorie op een aparte regel komt te staan*/
   margin-bottom: 15px;
@@ -285,17 +283,20 @@ body {
 }
 
 .category-filter fieldset input{
+/*selecteert alleen de input (radiobuttons) binnen de fieldset van het filtermenu*/
   margin-right: 6px;
 /*geeft 6px ruimte rechts van elk invoerveld (rondjes)*/
 }
 
 .category-filter legend{
+/*selecteert alleen de legend-titel binnen het filtermenu*/
   display: none;
 /*zorgt ervoor dat de tekst in de legend niet zichtbaar is*/
 }
 
 
 .category-filter summary{
+/*selecteert alleen de summary (filterknop) binnen het filtermenu*/
   display: flex;
 /*zet de tekst het pijltje naast elkaar*/
   align-items: center;
@@ -386,27 +387,107 @@ body {
 /*zorgt dat 'filter' zichtbaar blijft*/
 }
 
-.filter-icon{
+.filter-icon {
   width: 16px;
   height: 16px;
 }
 
-.news-image{
-  color: red;
 
-  p {
-    color: aqua;
-  }
-
+.news-cards {
+  display: flex;
+  flex-direction: row;
+/*plaatst de nieuwskaartjes in een horizontale rij*/
+  gap: 1px;
+/*geeft ruimte tussen de nieuwskaartjes*/
+  overflow-x: auto;
+  /*maakt horizontaal scrollen mogelijk wanneer niet alle kaartjes passen */
 }
+
+.news-page {
+  display: contents;
+}
+
+.news-navigation {
+  display: none;
+}
+
+.news-cards article {
+  position: relative;
+  flex: 0 0 85%;
+/*geeft elk nieuwskaartje een breedte van 85% van de container*/
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+/*zorgt dat de afbeelding binnen de afgeronde hoeken blijft*/
+ /*box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);*/
+}
+
+.news-image {
+  display: block;
+/*zorgt ervoor dat de afbeelding als een apart blok wordt geplaatst*/
+  margin: 0 auto;
+/*centreert de afbeelding binnen het nieuwskaartje*/
+  width: 85%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
 
 .news-content{
-
+  position: relative;
+/*maakt het mogelijk om het witte vlak over de afbeelding te plaatsen*/
+  width: 85%;
+  box-sizing: border-box;
+/*zorgt ervoor dat de padding binnen de ingestelde breedte blijft*/
+  background-color: white;
+  padding: 12px;
+/*geeft ruimte rondon de tekst binnen het niewskaartje*/
+  margin: -90px auto 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
 }
 
-/*deze staat voor de informatie van de nieuwskaart*/
+.news-category{
+  position: absolute;
+  top: 10px;
+  left: 10%;
+  background-color: var(--primary-color); 
+/*geeft het label een gele achtergrond*/
+  color: var(--secondary-color);
+/*makt de tekst zwart*/
+  padding: 6px 12px;
+/*geeft ruimte ronom de categorie naam*/
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: var(--secondary-font);
+  z-index: 2;
+}
+
+.news-cards a {
+  text-decoration: none;
+  
+}
+
+.news-cards h3{
+  color: var(--h2-textcolor);
+  font-family: var(--primary-font);
+}
+
+.news-cards p {
+  font-family: var(--secondary-font);
+  font-size: var(--font-size-small);
+  color: var(--h2-textcolor);
+}
+
+.news-date img{
+  width: 17px;
+  height: 17px;
+}
+
 .news-meta{
+/*deze staat voor de informatie van de nieuwskaart*/
 
 
 }
@@ -490,10 +571,6 @@ body {
 
 
 
-h3 {
-  color: blueviolet;
-}
-
 /*je heoft niet elke keer dezelde classes te gebruiken alz e allemaal toch dezelfde styling krijgen,
 stel je gebruikt dus die div en die hebben allemaal dezelfde styling dan kun je dat 1 keer benoemen,
 maar stel dat je dan later weer een div ergens voor gebruikt, die moet je dan wel weel een class geven
@@ -552,7 +629,53 @@ omdat je daar waarscijnlijl een andere styling zal gebruiken*/
 /*verbergt 'filter' op grotere schermen*/
 }
 
+.news-cards {
+  display: flex;
+/*zet de nieuwskaartjes naast elkaar*/
+  gap: 12px;
+  overflow-x: auto;
+/*maakt horitzontaal scrollen mogelijk*/
+  scroll-behavior: smooth;
+/*laat horizontal scrollen soepel verlopen*/
 }
+
+.news-page{
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+/*zorgt ervoor dat de kaartjes binnen de pagina kunnen afbreken naar een nieuw regel*/
+  gap: 12px;
+}
+
+.news-cards article {
+  flex: 0 0 31%;
+/*zorgt ervoor dat ongeveer drie kaartjes tegelijk zichtbaar zijn*/
+}
+
+.news-navigation {
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: flex-end;
+/* Plaatst de navigatie helemaal rechts. */
+  align-items: center;
+  gap: 16px;
+/* geeft ruimte tussen de pijltjes en het paginanummer. */
+  margin-top: 20px;
+/* geeft ruimte tussen de nieuwskaartjes en de navigatie. */
+}
+}
+
+.news-navigation a {
+  text-decoration: none;
+/*verwijder de standaard onderstreping van de links*/
+  color: black;
+}
+
+.news-content {
+  padding: 12px;
+}
+
+
 
 
 /*tablet*/
