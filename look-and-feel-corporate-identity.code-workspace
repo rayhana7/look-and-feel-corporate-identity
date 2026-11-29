@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../all-human-accessible-website"
+		},
+		{
+			"path": "../look-and-feel-styleguide"
+		}
+	],
+	"settings": {}
+}
